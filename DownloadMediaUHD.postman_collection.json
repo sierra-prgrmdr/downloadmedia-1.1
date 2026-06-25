@@ -1,0 +1,227 @@
+{
+  "info": {
+    "name": "Download Media UHD",
+    "_postman_id": "downloadmedia-sena-2026",
+    "description": "Colección completa de la API REST - Download Media UHD\nBackend: http://localhost:8081",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 Login",
+      "item": [
+        {
+          "name": "Login como Admin (ClienteDirecto)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/login", "host": ["{{base_url}}"], "path": ["api", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"juanfoto\",\n  \"password\": \"1234\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login como Cliente Final",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/login", "host": ["{{base_url}}"], "path": ["api", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mariafoto\",\n  \"password\": \"5678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login - Credenciales incorrectas",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/login", "host": ["{{base_url}}"], "path": ["api", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"usuariofake\",\n  \"password\": \"wrong\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Clientes Directos",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/clientes-directos", "host": ["{{base_url}}"], "path": ["api", "clientes-directos"] }
+          }
+        },
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/clientes-directos/1", "host": ["{{base_url}}"], "path": ["api", "clientes-directos", "1"] }
+          }
+        },
+        {
+          "name": "Crear nuevo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/clientes-directos", "host": ["{{base_url}}"], "path": ["api", "clientes-directos"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificacion\": \"987654321\",\n  \"nombre\": \"Carlos Ramirez\",\n  \"telefono\": \"3109998877\",\n  \"correo\": \"carlos@fotostudio.com\",\n  \"username\": \"carlosfoto\",\n  \"password\": \"pass123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/clientes-directos/1", "host": ["{{base_url}}"], "path": ["api", "clientes-directos", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificacion\": \"123456\",\n  \"nombre\": \"Juan Perez Actualizado\",\n  \"telefono\": \"3001234567\",\n  \"correo\": \"juan@foto.com\",\n  \"password\": \"1234\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/api/clientes-directos/1", "host": ["{{base_url}}"], "path": ["api", "clientes-directos", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 Clientes Finales",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/clientes-finales", "host": ["{{base_url}}"], "path": ["api", "clientes-finales"] }
+          }
+        },
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/clientes-finales/1", "host": ["{{base_url}}"], "path": ["api", "clientes-finales", "1"] }
+          }
+        },
+        {
+          "name": "Crear nuevo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/clientes-finales", "host": ["{{base_url}}"], "path": ["api", "clientes-finales"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"CF002\",\n  \"nombre\": \"Luis\",\n  \"apellido\": \"Torres\",\n  \"direccion\": \"Av. 5 # 20-30\",\n  \"telefono\": \"3155556677\",\n  \"correo\": \"luis@mail.com\",\n  \"username\": \"luistorres\",\n  \"password\": \"abc123\",\n  \"clienteDirecto\": { \"id\": 1 }\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/clientes-finales/1", "host": ["{{base_url}}"], "path": ["api", "clientes-finales", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"CF001\",\n  \"nombre\": \"Maria\",\n  \"apellido\": \"Garcia Actualizada\",\n  \"direccion\": \"Calle 10\",\n  \"telefono\": \"3109876543\",\n  \"correo\": \"maria@mail.com\",\n  \"password\": \"5678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/api/clientes-finales/1", "host": ["{{base_url}}"], "path": ["api", "clientes-finales", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🗂️ Archivos",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/archivos", "host": ["{{base_url}}"], "path": ["api", "archivos"] }
+          }
+        },
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/archivos/1", "host": ["{{base_url}}"], "path": ["api", "archivos", "1"] }
+          }
+        },
+        {
+          "name": "Listar por Cliente Directo",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/archivos/cliente/1", "host": ["{{base_url}}"], "path": ["api", "archivos", "cliente", "1"] }
+          }
+        },
+        {
+          "name": "Crear nuevo (foto)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/archivos", "host": ["{{base_url}}"], "path": ["api", "archivos"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"CUMPLEANOS_001.jpg\",\n  \"tipo\": \"foto\",\n  \"calidad\": \"4K\",\n  \"fecha\": \"2026-06-25\",\n  \"url\": \"https://storage.dmuhd.com/cumple001.jpg\",\n  \"clienteDirecto\": { \"id\": 1 }\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear nuevo (video)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/archivos", "host": ["{{base_url}}"], "path": ["api", "archivos"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"BODA_VIDEO_001.mp4\",\n  \"tipo\": \"video\",\n  \"calidad\": \"UHD\",\n  \"fecha\": \"2026-06-25\",\n  \"url\": \"https://storage.dmuhd.com/bodavideo001.mp4\",\n  \"clienteDirecto\": { \"id\": 1 }\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/archivos/1", "host": ["{{base_url}}"], "path": ["api", "archivos", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"BODA_001_EDIT.jpg\",\n  \"tipo\": \"foto\",\n  \"calidad\": \"UHD\",\n  \"fecha\": \"2026-06-25\",\n  \"url\": \"https://storage.dmuhd.com/boda001_edit.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/api/archivos/1", "host": ["{{base_url}}"], "path": ["api", "archivos", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
